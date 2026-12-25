@@ -1,76 +1,9 @@
-# v0.7.0-dev69
+# v0.7.0-dev70
 
 这是开发版（development build），这里只有发布用的文件；源码随候选版和稳定版公开。
 
 A development build: this branch holds only what is published; the source comes with the release candidates and releases.
 
-- v0.7.0-dev69
-- The auto-hidden sidebar stays open while its lists are drawn anew (AN-201)
-- Another gateway's name out of an old changelog entry and a test (AN-200)
-- The gateway is not named in comments and an old changelog entry (AN-200)
-- Examples of a relay and an internal network use reserved names and addresses (AN-200)
-- Icons beside a message: our own tooltip, soon and every time, instead of the browser's (AN-199)
-- AN-197: ui-test README: 重启会话 restarts now
-- AN-197: the 重启会话 button's tooltip says it restarts now
-- AN-197: the ui-tests of 重启会话 and archiving follow the new behaviour
-- AN-197: a flag goes to the agent connected when it is stored
-- Kimi: a background command is told by any update asking for it, also after its card is shown
-- AN-197: an older flag word never drops a newer flag; a comment in place
-- clicompat: a title request doesn't launch the subagent (AN-194)
-- ZCode: a card that took its passed-on call's result has its end (not 已中断 again when stopped); the stopped cases tested (AN-195 review)
-- AN-197 review (张衡): the agent's last word of a flag is the latest; no flag when no process
-- Stopped: a refused Kimi subagent's call and ZCode's passed-on alias end silent; Kimi's background command in clicompat (AN-195 review, Kimi background command)
-- clicompat: OpenCode's sub-agent in a mode that asks; a subagent's command must come back to it (AN-194)
-- Test: a Kimi subagent's call is shown once allowed (AN-195)
-- AN-197 review (鲁班, 张衡): a stop isn't held behind a Now restart; 新对话 then a change keeps the new conversation
-- AN-197 review (AN-Manager): download reasons by error kind; one restart way per session
-- AN-197 review (张衡): five fixes to the restart flag
-- Kimi: a call that started a command in the background ends as started at the turn's end, not 已中断
-- Two Codex tests that are Unix only don't fail on Windows
-- ACP subagents: ZCode's call shown first by its own id is the passed-on one only with the same tool and input (AN-195 review)
-- AN-197: a Now restart keeps its flag version and joins a fetch under way
-- AN-197: 现在重启 during a fetch apart joins it; the download error shows no address
-- AN-197 review 3 (鲁班): Now with a CLI to fetch stops the old process first, as restartAfter
-- A question asked between turns is answered by the user's stop (AN-190, review)
-- ACP subagents: a Kimi subagent's call shown once allowed, by the records; ZCode's call shown first by its own id takes the passed-on one's result (AN-195)
-- AN-197: a failed CLI fetch for new settings is tested; its notices once per version, without addresses
-- Tests of the CLI's own turns wait less (AN-190)
-- A CLI's own turn always ends (AN-190, review)
-- AN-197 review 2 (鲁班): the restart is noted when it happens; Now holds through a CLI fetch; a start with the flag's settings clears it
-- AN-197 clicompat step: Claude Code says it started with its first message: one is sent before looking
-- AN-197 review (鲁班): no stop while it began work; Now in wire order; a change during a restart kept; versions never again; the CLI fetched first
-- AN-195 tests: the CLIs' records in a user's directory (space, Chinese, a Windows drive), read while written, left free
-- AN-195 test: no ? in a Windows directory name
-- ACP subagents: ZCode's ask by a subagent's own id makes no card; Kimi's records waited for a moment; the compat step's own markers (AN-195)
-- AN-197: user guide — 空闲后重启, 重启会话 restarts now
-- AN-197: a session whose tasks can't be seen restarts for its flag after a day of nothing
-- AN-197: the texts as approved (ev21228); what interrupts work has the focus on 关闭/取消
-- ZCode 0.120's own turns are told by what it does (AN-190)
-- AN-197: the error-help test's 重启会话 restarts now
-- AN-197 (page): 「空闲后重启」 on a session waiting to restart; 重启会话 restarts now
-- AN-197 (agent): nexus-agent restarts a flagged session itself, at rest
-- gofmt
-- AN-197 (server): a change that takes a restart sets the session's restart flag; nexus-agent restarts it
-- AN-193: the page's Node tests know bgConfirm (no background tasks there)
-- AN-195 clicompat step: on the Anthropic API (chat is answered apart), the subagent's requests counted, agy's run_command with its required arguments
-- One place decides whether a session is at rest (AN-190)
-- TestSubscriptionForeground: the refresh ends once both callers wait for it (AN-188)
-- A CLI's own turns: none missed, none too many (AN-190, review)
-- AN-193: switching the agent says when its tasks can't be seen (AN-190: the switch then goes on)
-- AN-193 ui-test: the 1-hour cache saves without a dialog; the hint beside its switch
-- AN-193: a Claude account's 1-hour cache takes effect at a restart that interrupts nothing
-- 切换 Agent: room above the line (AN-194)
-- AN-193: Kimi, ZCode and DSH without a known task list ask without a number (AN-190's backgroundState)
-- AN-193: the batch text as decided; ui-test covers 会话设置, 迁移 and the 1-hour cache
-- ACP subagents: a Kimi subagent's call goes by the records only; no time for an unknown result; an unshown ZCode child; escaped database path (AN-195 review)
-- OpenCode: where a mode that asks is chosen, a line says sub-agents hang in it (AN-194)
-- AN-193: an action that would end a session's background tasks asks first
-- Approvals of Codex and the ACP CLIs name their tool call (AN-187)
-- A log of tasks that can't be read is tried again every 30 s (AN-190)
-- ACP subagents: their calls go into their launch's card; one whose result never came is unknown, not 已中断 (AN-195)
-- A turn an ACP CLI begins by itself is a turn (AN-190)
-- Background tasks of Kimi, ZCode and DSH are seen (AN-190)
-- clicompat: bump ZCode to 0.120.0+4.2.1
-- AN-189 review: the -wal case checks the row was read; a hot -journal is copied too
-- CI: speed checks that don't depend on the machine, race in parts (AN-192)
-- AN-189: the copy check reads a SQLite database by its values, not its bytes
+- v0.7.0-dev70
+- clicompat thread-guard: a home of its own with the feature switch on, not this machine's (AN-204)
+- Thread continues go to Anthropic's own API only (AN-204)
