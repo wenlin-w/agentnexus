@@ -1,58 +1,76 @@
-# v0.7.0-dev68
+# v0.7.0-dev69
 
 这是开发版（development build），这里只有发布用的文件；源码随候选版和稳定版公开。
 
 A development build: this branch holds only what is published; the source comes with the release candidates and releases.
 
-- v0.7.0-dev68
-- The place of a deleted session isn't drawn anew with every change (AN-178 review)
-- The session list: background tasks still running count as 运行中 (AN-178)
-- AN-184 review: pushes of a tag numbered in Notify's order (before its goroutine); a retry only to a subscription still the user's, by a valid login
-- Command times: a background task's end stops its commands' counts; a request without a tool id is the latest such command's (AN-186 review)
-- AN-180 review: endCompact decides its notice in one hold of the lock; the user's own cancel at once; a late completed said
-- tool-time: room for a slow machine in the running times (AN-186)
-- A command's card says how long it ran: 400ms, 1.2s, 2′18″, 28:03′18″ (AN-186)
-- A session handed over isn't "deleted"; the list keeps the focus (AN-178 review)
-- AN-184 review: a place in the push semaphore is never lost; a push never tried is told; a newer push of the tag or a retraction ends an older one waiting; errors always retried
-- The files panel's head stays on one line in a narrow panel (AN-178)
-- A session's dialog dragged wide shows wider text too, up to 1120px (AN-178)
-- AN-184: push timings are the Notifier's own; the slow-subscription test waits for its background sends (a race in the test)
-- AN-180: Kimi's words on a refused automatic compaction are never shown
-- A session can be maximized: a part of the page, with the session list beside it (AN-178)
-- Web Push: a push service not reached (DNS, connect, TLS handshake: nothing sent) is tried again, up to 3 tries, per subscription; logs name the host only (AN-184)
-- Codex: a sub-agent over before its call is known gets its result; usage after an old takeover (AN-182, review)
-- Deleting a session ends its approval requests (AN-182, review)
-- Codex: the state is told after a takeover from an older nexus-agent, whatever it was (AN-182)
-- Codex: after a takeover from an older nexus-agent, the sub-agents at work are found (AN-182)
-- The late-answer look-ups go by the events' type column (AN-183 review)
-- ui-test late-permission: sw.js runs in Node, the page's policy forbids it there (AN-183)
-- A phone's notification says why its answer was refused; an offline machine isn't a refusal (AN-183 review)
-- An idle session is idle again when only a late answer made it 运行中 (AN-183)
-- Page: the totals take usage that comes after a turn; no empty task text on a sub-agent's card (AN-182)
-- Codex: a sub-agent's thread is not the session's own (AN-182)
-- Markdown page policy: both schemes for the same host when the server can't tell http from https (AN-179, review)
-- md.js: replies keep backslashes as written (Windows paths), escapes only in documents; \| in a table cell everywhere; preview origin http on plain-http servers (AN-179, review)
-- md.js: linear YAML key highlighting and table separator matching, list items with U+2028/2029, blocked-picture links by a Set (AN-179, review)
-- Switching the model while a session is stopping says so, not two errors (AN-183)
-- A late answer to a permission request changes nothing (AN-183)
-- Files panel: Markdown formatted by default with a remembered 排版/源码 switch, links and pictures by folder; open .md in a browser tab from every entry point; user guide, ui-test (AN-179)
-- clicompat: the parallel run is opt-in (CLICOMPAT_PARALLEL=1) until it has three clean runs
-- clicompat: the serial run records its passes too
-- clicompat: the parallel run prints how long each job took
-- A closed session's pushes are no longer held back (AN-181)
-- One Markdown renderer (md.js) for replies, the files panel and the browser tab; more syntax, highlighting, the tab's viewer (AN-179)
-- Preview: a Markdown file opens in a browser tab as our own page, drawn by md.js under a strict policy (AN-179)
-- #10's hint by device again: the computer's and the phone's version of the approved text, each only on its own (AN-176)
-- ui-test: approved buttons per rule, cli_exited without buttons, client_limit 重启会话 only in Claude Code sessions (AN-176)
-- Error rules: a failed request's report explains an error for 2 minutes only; the compaction overflow flag and its rule in one write; RelayError comment says what is reported (AN-176, review)
-- Error rules say the approved texts word for word; buttons as approved, 重启会话 only in Claude Code sessions for a client limit (AN-176)
-- ui-test: error explanations, 重来上一条 with and without a reply, banner, phone width, admin rule editor, 重启会话 (AN-176)
-- relay.error as its own message, only to a server whose Welcome says so; 重启会话 says it stops the old process now and restarts with the next message (AN-176)
-- Error rules: the refused hint names the message's 从这条重新来 icon (AN-176, with AN-177)
-- Page: error explanation and buttons by rule, error banner, admin rule editor with try-it; user guide (AN-176)
-- Error rules on the server: built-in rules file, admin overrides, recognition by kind, upstream type, words, status (AN-176)
-- nexus-agent: report failed model requests (status, error type/code, APIs) and give its own session errors fixed kinds (AN-176)
-- Message icons lie over the bubble's top left corner, the time stays put (AN-177)
-- One's own message: a bar of icons on hover instead of ⋯ (AN-177)
-- protocol: relay.error, the relay's and nexus-agent's own error codes, an event's help id (AN-176)
-- Error help: one table on the server, shown by the page with its buttons and the original folded (AN-176)
+- v0.7.0-dev69
+- The auto-hidden sidebar stays open while its lists are drawn anew (AN-201)
+- Another gateway's name out of an old changelog entry and a test (AN-200)
+- The gateway is not named in comments and an old changelog entry (AN-200)
+- Examples of a relay and an internal network use reserved names and addresses (AN-200)
+- Icons beside a message: our own tooltip, soon and every time, instead of the browser's (AN-199)
+- AN-197: ui-test README: 重启会话 restarts now
+- AN-197: the 重启会话 button's tooltip says it restarts now
+- AN-197: the ui-tests of 重启会话 and archiving follow the new behaviour
+- AN-197: a flag goes to the agent connected when it is stored
+- Kimi: a background command is told by any update asking for it, also after its card is shown
+- AN-197: an older flag word never drops a newer flag; a comment in place
+- clicompat: a title request doesn't launch the subagent (AN-194)
+- ZCode: a card that took its passed-on call's result has its end (not 已中断 again when stopped); the stopped cases tested (AN-195 review)
+- AN-197 review (张衡): the agent's last word of a flag is the latest; no flag when no process
+- Stopped: a refused Kimi subagent's call and ZCode's passed-on alias end silent; Kimi's background command in clicompat (AN-195 review, Kimi background command)
+- clicompat: OpenCode's sub-agent in a mode that asks; a subagent's command must come back to it (AN-194)
+- Test: a Kimi subagent's call is shown once allowed (AN-195)
+- AN-197 review (鲁班, 张衡): a stop isn't held behind a Now restart; 新对话 then a change keeps the new conversation
+- AN-197 review (AN-Manager): download reasons by error kind; one restart way per session
+- AN-197 review (张衡): five fixes to the restart flag
+- Kimi: a call that started a command in the background ends as started at the turn's end, not 已中断
+- Two Codex tests that are Unix only don't fail on Windows
+- ACP subagents: ZCode's call shown first by its own id is the passed-on one only with the same tool and input (AN-195 review)
+- AN-197: a Now restart keeps its flag version and joins a fetch under way
+- AN-197: 现在重启 during a fetch apart joins it; the download error shows no address
+- AN-197 review 3 (鲁班): Now with a CLI to fetch stops the old process first, as restartAfter
+- A question asked between turns is answered by the user's stop (AN-190, review)
+- ACP subagents: a Kimi subagent's call shown once allowed, by the records; ZCode's call shown first by its own id takes the passed-on one's result (AN-195)
+- AN-197: a failed CLI fetch for new settings is tested; its notices once per version, without addresses
+- Tests of the CLI's own turns wait less (AN-190)
+- A CLI's own turn always ends (AN-190, review)
+- AN-197 review 2 (鲁班): the restart is noted when it happens; Now holds through a CLI fetch; a start with the flag's settings clears it
+- AN-197 clicompat step: Claude Code says it started with its first message: one is sent before looking
+- AN-197 review (鲁班): no stop while it began work; Now in wire order; a change during a restart kept; versions never again; the CLI fetched first
+- AN-195 tests: the CLIs' records in a user's directory (space, Chinese, a Windows drive), read while written, left free
+- AN-195 test: no ? in a Windows directory name
+- ACP subagents: ZCode's ask by a subagent's own id makes no card; Kimi's records waited for a moment; the compat step's own markers (AN-195)
+- AN-197: user guide — 空闲后重启, 重启会话 restarts now
+- AN-197: a session whose tasks can't be seen restarts for its flag after a day of nothing
+- AN-197: the texts as approved (ev21228); what interrupts work has the focus on 关闭/取消
+- ZCode 0.120's own turns are told by what it does (AN-190)
+- AN-197: the error-help test's 重启会话 restarts now
+- AN-197 (page): 「空闲后重启」 on a session waiting to restart; 重启会话 restarts now
+- AN-197 (agent): nexus-agent restarts a flagged session itself, at rest
+- gofmt
+- AN-197 (server): a change that takes a restart sets the session's restart flag; nexus-agent restarts it
+- AN-193: the page's Node tests know bgConfirm (no background tasks there)
+- AN-195 clicompat step: on the Anthropic API (chat is answered apart), the subagent's requests counted, agy's run_command with its required arguments
+- One place decides whether a session is at rest (AN-190)
+- TestSubscriptionForeground: the refresh ends once both callers wait for it (AN-188)
+- A CLI's own turns: none missed, none too many (AN-190, review)
+- AN-193: switching the agent says when its tasks can't be seen (AN-190: the switch then goes on)
+- AN-193 ui-test: the 1-hour cache saves without a dialog; the hint beside its switch
+- AN-193: a Claude account's 1-hour cache takes effect at a restart that interrupts nothing
+- 切换 Agent: room above the line (AN-194)
+- AN-193: Kimi, ZCode and DSH without a known task list ask without a number (AN-190's backgroundState)
+- AN-193: the batch text as decided; ui-test covers 会话设置, 迁移 and the 1-hour cache
+- ACP subagents: a Kimi subagent's call goes by the records only; no time for an unknown result; an unshown ZCode child; escaped database path (AN-195 review)
+- OpenCode: where a mode that asks is chosen, a line says sub-agents hang in it (AN-194)
+- AN-193: an action that would end a session's background tasks asks first
+- Approvals of Codex and the ACP CLIs name their tool call (AN-187)
+- A log of tasks that can't be read is tried again every 30 s (AN-190)
+- ACP subagents: their calls go into their launch's card; one whose result never came is unknown, not 已中断 (AN-195)
+- A turn an ACP CLI begins by itself is a turn (AN-190)
+- Background tasks of Kimi, ZCode and DSH are seen (AN-190)
+- clicompat: bump ZCode to 0.120.0+4.2.1
+- AN-189 review: the -wal case checks the row was read; a hot -journal is copied too
+- CI: speed checks that don't depend on the machine, race in parts (AN-192)
+- AN-189: the copy check reads a SQLite database by its values, not its bytes
