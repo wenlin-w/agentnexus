@@ -1,43 +1,53 @@
-# v0.7.0-dev73
+# v0.7.0-dev74
 
 这是开发版（development build），这里只有发布用的文件；源码随候选版和稳定版公开。
 
 A development build: this branch holds only what is published; the source comes with the release candidates and releases.
 
-- v0.7.0-dev73
-- gofmt: align two comments in the lost-history clicompat test
-- Tests: wait for the relay's background saves before removing their directory
-- OpenCode: settings put into a session's outer directory stay read (AN-211)
-- OpenCode: its own npm install doesn't block a new session (AN-211)
-- DSH: a fork's copy ends at its own marker (AN-191)
-- DSH: what a subagent says, thinks and runs is shown in its launch's card (AN-191)
-- agy: say what an ask not told whose costs once a launch's id was used again (AN-191)
-- agy: an ask not told whose, and a call that outlasts its turn (AN-191)
-- OpenCode's subagents: one resumed twice between two reads, run after run in its cards; one sent to the background from the foreground read on (AN-191)
-- OpenCode's subagents: a resumed one's earlier run read to its end first; a refused launch doesn't hide the next of its id; background ones until OpenCode says they ended (AN-191)
-- agy: no launch's card is lost while the reader runs (AN-191)
-- agy: what a subagent says, thinks and runs is shown in its launch's card (AN-191)
-- OpenCode's subagents, from its database, in their launches' cards (AN-191, batch 2)
-- endTools: what a card was told is read when the calls are forgotten, not before showing the unshown (AN-191)
-- ZCode: the result claim of a card shown by the subagent's own id goes with the card, not across turns (AN-191)
-- ZCode: the passed-on id of a card shown by the subagent's own id stays claimed, also after the turn's end forgot both (AN-191)
-- ZCode: a card shown by the subagent's own id ends once, from its records or by ZCode; its other id still finds it (AN-191)
-- AN-208: a store's small-file tries are its own, not a global a test sets
-- AN-191 review (Luban, round 3): a resumed Kimi subagent's call asked about first is one card; card ids never given twice; a launch ended by a stop isn't waited for forever
-- AN-208: a fetch called off doesn't replace the copy the next one put in place (墨子's review)
-- AN-208: Codex's first source is tried once, the second is the retry; the retry notice's wording
-- AN-208: a small file's try that never ends fails the test, not hangs it
-- AN-208: CLI downloads hold up on a bad network
-- Lost history: earlier reasoning left out of a new turn is no loss (AN-205, review)
-- gofmt (AN-205)
-- Relay: notice an upstream that lost a continuation's history (AN-205)
-- AN-191 review (Luban), ZCode: the main agent's call never taken for a subagent's; claims across a takeover and a stop; paging moves on; waits from the launch's end; Kimi's runs
-- AN-191: taken over from an older agent, a subagent's run is read on from its record's end (no boundary of the takeover's moment: a line of that millisecond was lost)
-- AN-191 review (Luban): a subagent's call by its subagent; nothing of another run or process; the reader's place whole across a takeover; safe paths
-- ZCode's subagents, from its database, in their launches' cards; the readers' common part apart (AN-191, step 2)
-- AN-191 test: Kimi's records in a directory with spaces and CJK, read as written, removable while the reader works
-- AN-191 ui-test: the shot opens the fold and the card, of the log alone
-- AN-191 ui-test: SHOTS takes the card
-- AN-191 tests: taken over with the reader's place; the page shows a subagent's words and the line saying the rest isn't, in its card
-- Kimi's subagents: what each says, thinks and does, from Kimi's records, in its launch's card (AN-191, step 1)
-- acpstate.Tail: ReadMax, about max bytes a time, and Pos/SetPos (AN-191, step 0)
+- v0.7.0-dev74
+- clicompat: bump DSH to 0.3.0-rc.5
+- Tests: a move that fails part way fails as root too; read-only cases skip where nothing is read-only
+- Compatibility test: ZCode's memory statistics are looked through (AN-216)
+- Compatibility test: Codex's automatic compaction isn't asked for Kimi's state directory (AN-216)
+- acpconfig: OpenCode's plugins folder no longer goes to another user; the test follows (AN-219)
+- Test: OpenCode's plugins folder goes to no other user (AN-219)
+- Tests: OpenCode's plugins folder doesn't go to another user (AN-219)
+- ZCode's kept outputs of commands go to another user; a long output is tested (AN-216, review)
+- acpstate: ZCode's list of installed plugins goes without their packages; tried with the real ZCode (AN-219, review)
+- Handed to another user, folders named like logs, caches or plugins stay, but in a skills folder; one's own moves leave the CLIs' logs found in their code (AN-219, review)
+- known.txt: nexus-agent's own mark that the git hint was given (AN-213, AN-216)
+- The hint asks for the helper store to the letter, as its command does (AN-213)
+- A git helper that is only a space no longer ends nexus-agent; the hint can't at all (AN-213, review)
+- The command for git's saved passwords is shown as a block with a copy button (AN-213)
+- A session whose git can't find the user's saved passwords says how to settle it (AN-213)
+- What the CLIs keep is looked through before sessions run a release (AN-216)
+- A session's own folders named logs, debug, plugins… go with it; only the CLIs' own logs and caches stay (AN-219)
+- Clearing OpenCode's logins: every column of an unknown table, and little memory (AN-216, review)
+- Handed to another user: ZCode's key for its logins stays too (AN-214, review)
+- A session handed to another user: OpenCode's database goes without its logins (AN-216)
+- Giving a session to another user: the reminder names keys in files and in the conversation (AN-216)
+- A move within one machine that renames the directory points Codex's record at the new one (AN-218)
+- SSH: deleting a rule forgets its confirmation in one transaction; a start forgets the confirmations of accounts cut off meanwhile (AN-217, review)
+- A session whose state holds read-only folders moves every way, and its folders keep their modes (AN-220)
+- A session that can't have the user's .git-credentials says so in the log (AN-213)
+- Relocate succeeds once the new copy is in place; 彻底删除 takes what a move left beside; a half-done relocation is put back before a CLI starts (AN-215, 鲁班's review)
+- Handed to another user: shared settings go, what stays is seen (AN-214, review)
+- AN-215 tests: on macOS and Windows too; a record another process holds open while it is swapped in
+- SSH: a host the user confirmed stays known to auto-approve after its rule expires; SSH and vault cards say why auto-approve left them to the user (AN-217)
+- Relocate puts back a state directory left only in its .old, and never removes an .old (AN-215)
+- Tests: a restart flag test waits for its goroutine (a race with the next test)
+- An unpack within one machine that finds something not a file where a record goes fails and leaves it (AN-215)
+- e2e: a failed move within one machine keeps Claude Code's checkpoints and todos; the session goes on, then moves (AN-215)
+- A move within one machine that fails while unpacking keeps the session's records (AN-215)
+- Handed to another user: only the CLI's own files go (AN-214, review)
+- A session handed to another user goes without its logins (AN-214)
+- ZCode: its hint still ends the turn before's words; a messageId not a string loses nothing (AN-212, review)
+- ZCode: a held prompt's next turn's words are a message of their own; its 正在思考… hint isn't shown (AN-212)
+- Tests: leave no agentnexus-test-* directories, git identity on Windows
+- clicompat: carry moves an older script's records too; groups' results not understood fail that CLI, not the run (AN-174, review)
+- Remove a Python cache file committed by mistake (AN-174)
+- clicompat: rewind/copy/give/move one ACP CLI per process, serial and parallel; each job's memory peak printed (AN-174)
+- clicompat records: the last 20 of each CLI and of the cross-CLI steps, written under a lock; an older script finds none (AN-174)
+- clicompat: the full run in parallel by default; CLICOMPAT_SERIAL=1 for the old serial one (AN-174)
+- clicompat: ZCode's test in three groups side by side in the parallel run; each part by its subtest's name, all of them checked to have run (AN-174)
+- clicompat: the stub takes a moment over ZCode's compaction, as a model does: no 30 s grace each time (AN-174)
