@@ -1,49 +1,103 @@
-# v0.7.0-dev77
+# v0.7.0-dev78
 
 这是开发版（development build），这里只有发布用的文件；源码随候选版和稳定版公开。
 
 A development build: this branch holds only what is published; the source comes with the release candidates and releases.
 
-- v0.7.0-dev77
-- Test: wait for every flag the agent is to be told of, not a second (CI 693)
-- app.js: the trust notice's text is confirmed
-- Received git directories: ".." only at the start of a gitdir path
-- Received git directories: a commondir only as git writes it
-- Received git directories: commondir and gitdir read as git reads them
-- Received git directories: plain folders stay; .git looked at by its path
-- Received git directories: a cherry-pick under way kept aside too; folded names
-- Git settings: the reviews' cases, and tests on every system
-- Changes page: say that submodules are looked at by their commit; guide
-- Ask to take a session only from someone trusted, before it is taken
-- A directory from another user keeps only basic git settings
-- Changes page: git runs with the repository's own program settings off
-- Test where files are unpacked with a junction on the way (AN-257)
-- Check where a session's files are unpacked, the new folders too (AN-257)
-- USER-GUIDE: dev77's deletion guard, deleting and restoring with a gone directory
-- Look at a folder's way from the top down, more errors of a cut-off share (AN-252)
-- Delete nothing when a folder can't be identified, know ~/ (AN-252)
-- A drive that is away doesn't stop every folder's deletion (AN-252)
-- Delete nothing when a folder that must stay can't be looked at (AN-252)
-- Keep the folders that must stay when a junction leads to them (AN-251)
-- ResolveGone: say what else uses it now
-- Refuse a gone directory below a junction (AN-247)
-- Take over a CLI whose working directory was deleted under it (AN-249)
-- Archive an old CLI's record when the working directory is gone (AN-248)
-- No record of a gone directory: say it can be deleted from the page only (AN-247)
-- Test deleting a gone directory's record of which only the folder is left (AN-247)
-- Delete a session's local record when its working directory is gone (AN-247)
-- Mark a session started for a message before its process is started
-- A session started for a message takes no other before its turn began
-- dev77 merge: a DSH process without the mode set keeps saying so across a takeover called off and the next one (AN-238 with AN-241/AN-242)
-- AN-238: every session the hello names is held; only the flags told before the agent is registered are capped (鲁班's review)
-- AN-238: a new process's start clears permissionUnset at once, not its first session.info (鲁班's review)
-- OpenCode's subagent launched again never shows in its earlier run's card (AN-245)
-- AN-243 review: once renamed, only a new agent.log is opened again — the file in use (agent.log.1) is neither removed nor renamed; the rename replaces the old .1 itself (毕昇's review)
-- agent: agent.log (Windows) is opened letting it be renamed, and a move that fails is tried again a minute later, not at every line (AN-243)
-- AN-241 review: the earlier journal unreadable, none of this release's is made yet; a turn's beginning and Kimi's tail's end are not frozen half said (鲁班's review)
-- AN-241 review: the move aside failing by rename or write is tested; comments on what a failed rewrite and a retired Stop do
-- acp: Adopt sets Kimi's compaction tail timer under s.mu, and watches the turn taken over by its number (AN-242, 鲁班's review)
-- AN-241 review: no freeze while a turn's end is being said; undelivered events kept when the move aside fails
-- agent: the outbox journal is outbox2.jsonl; the earlier one's pending events are taken over once (AN-241)
-- agent: what a session frozen for a takeover says waits; once handed over, nothing more is said or journaled, nor any CLI stopped (AN-241)
-- acp: a takeover hands over ZCode's message id, the CLI's own turn's id, whether ZCode says its turns, and Kimi's compaction tail (AN-242)
+- v0.7.0-dev78
+- clicompat: Kimi 2.11.1 passed (CLIVersions)
+- The words for a mode that isn't set, as agreed (AN-274)
+- clicompat: a word on a mode also while a command runs and the model answers (AN-274)
+- ui-test: a long history asks for few sizes, however many records (AN-277)
+- Page: a long history is laid out once, not for each of its events (AN-277)
+- What the server has taken in of a mode sent is told from an older release's log (AN-274)
+- A mode set again leaves a session that is to stop alone; only the machine's connection now confirms (AN-274)
+- A session waiting for an answer stays so when a message comes, also after a restart (AN-276)
+- clicompat: a word on every permission mode switched live, in order (AN-274)
+- Move overlap test: the link to the session's directory is a junction on Windows (AN-275)
+- Tests on Windows: a junction's paths are quoted for cmd (AN-254)
+- A move deletes an empty source directory too, when the target made its own (AN-275)
+- Takeover tests: on Windows the directory gone some other way is gone in the state's cwd too (AN-249, AN-254)
+- Migration guard tests: the link through which a directory is listed is a junction on Windows (AN-253)
+- Git tests: a test directory on drive C: isn't taken for a far path looked at (AN-268)
+- Revert "Tests: the hand-over test's directory holds a file (AN-275)"
+- Tests: the hand-over test's directory holds a file (AN-275)
+- A move says that it kept the conversation's files; the disk's own clock counts (AN-275)
+- What a move deletes is deleted inside the source's directory only (AN-275)
+- A move whose source is half deleted says so, not that it was kept (AN-275)
+- A move's source deletes only what it checked, one by one (AN-275)
+- A move deletes on its source only what is surely not the target's too (AN-275)
+- Tests: a message right behind a session's start, and the way tests send them (AN-269)
+- clicompat: the tests' messages come in as the server's do, held while a session starts (AN-269)
+- A permission mode switched live is awaited, and set again as a machine is back (AN-274)
+- clicompat: Kimi's turns count on over ACP as in its log after a resume (AN-272)
+- Stuck directory tests: limits a busy machine keeps (AN-269)
+- Server tests: less waiting (87 s for 120)
+- Kimi: what an earlier turn's call left in the log isn't taken for this one's (AN-272)
+- Tests: sessions that work on in a test don't flood it, restarts end with it
+- A noted stop reaches a machine that left and came back at once (AN-256)
+- Kimi: a background task the log shows as not begun isn't waited for (AN-272)
+- Cards: messages to an offline machine can't be sent now (AN-267)
+- A stop after a restart counts, also when both reach the machine at once (AN-256)
+- Git tests: a trimmed .git target that exists doesn't hide trimming
+- Kimi: a background task just begun isn't taken for none
+- A session stopped while its machine is offline stops as that is back (AN-256)
+- Git tests: Windows names without trailing spaces, and an LFS control that holds there
+- Page: messages to an offline machine can't be sent now (AN-267)
+- Migration: what must stay stays, judged by the folders themselves (AN-253)
+- Archiving a conversation's record waits for its directory only so long (AN-269)
+- A session deleted while it waits to start: nothing held for it starts (AN-269)
+- Rewind: what isn't there, or came since, is left alone (AN-265)
+- A directory that doesn't answer keeps only its own session waiting (AN-269)
+- Rewind: not taken for a later message with the same words (AN-265)
+- Rewind: one that wasn't sent leaves nothing waiting (AN-265)
+- Rewind: a message sent again after it was lost is found (AN-265)
+- A taken-over session is known to work where it was started (AN-254)
+- CLI download: the unpack directory is taken as written, only what is below it followed
+- Rewind: a failure isn't taken for nothing changed (AN-265)
+- Rewind: a machine back just as it was found away is asked (AN-265)
+- Antigravity's own setting: a mode set while it is looked at counts (AN-266)
+- Received git directories: paths to elsewhere are renamed unread (AN-268)
+- Page: 会话设置's line after a restore; the list again after a failed one (AN-261)
+- 从这条重新来: each once, its result known, and of the right message (AN-265)
+- Front matter that may be read otherwise is moved; .codex goes whole (AN-261)
+- An upgrade waits 10 minutes at most for a process that doesn't end (AN-262)
+- Page: the settings disabled on arrival, and restoring them (AN-261)
+- No takeover with a session whose process is ending (AN-262)
+- OpenCode's own agents, modes and commands are disabled too (AN-261)
+- A session says that it came with disabled settings, for the page (AN-261)
+- Test: the project's settings files name no permission mode either (AN-263)
+- Say when the user's own Antigravity setting runs commands unasked (AN-266)
+- A directory from another user has its project settings disabled (AN-261)
+- A session deleted while its old process ends starts nothing, stopped before or not (AN-262)
+- Tests: a switch restoring the conversation has no process to wait for
+- A stop while the old process ends doesn't call the next start off (AN-262)
+- A session starts again once its old process has ended, not its output (AN-262)
+- Always start Claude Code in the mode chosen on the page (AN-263)
+- CLI download: follow the links on the way when unpacking
+- Tests: after a switch wait for its handoff turn; a probe's turn is one that ends after its message
+- A switch whose old process stays says so without the internal word (AN-255)
+- The one text for a machine that doesn't answer, for the directory too (AN-250)
+- One text for a machine that doesn't answer, asked before anything is done (AN-255)
+- On an older agent a switch waits for the old process before its record is archived (AN-255)
+- Keep the command of a junction's advice clear of what follows it (AN-250)
+- Note what a handover of a relay connection doesn't cover
+- Say in Chinese that a stop wasn't answered; test a message behind it (AN-255)
+- Tests: a duplicate start is one of the same CLI (AN-255)
+- A stop that isn't answered is sent all the same; a refused CLI starts at rest (AN-255)
+- Unpacking follows junctions as links; what is said of one that leads out (AN-251)
+- Say so when a directory's disk or share can't be reached (AN-250)
+- Note what a state said while taking over relies on (AN-255)
+- A drive that is off is a missing working directory too
+- Say in the user's words why a directory can't be used (AN-250)
+- Ask the machine before a restart of a session taken for ended too (AN-255)
+- Enter the approved texts for a missing working directory
+- A takeover hands over a relay connection only once this process stopped reading it
+- Use the resolved place wherever the allowed directories are asked about (AN-251, in progress)
+- Refuse a switch when the working directory is gone (AN-250)
+- Ask the machine before a session taken for ended is stopped or switched (AN-255)
+- A session taken over with events undelivered isn't shown as exited (AN-255)
+- Test the junction to a volume away from any recursive removal (AN-251)
+- Tests of the allowed directories with junctions on the way (AN-251)
+- Resolve a path with Windows junctions followed too (AN-251)
+- Explain a start that failed because the working directory is gone
