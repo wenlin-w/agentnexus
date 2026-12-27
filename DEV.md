@@ -1,54 +1,49 @@
-# v0.7.0-dev76
+# v0.7.0-dev77
 
 这是开发版（development build），这里只有发布用的文件；源码随候选版和稳定版公开。
 
 A development build: this branch holds only what is published; the source comes with the release candidates and releases.
 
-- v0.7.0-dev76
-- dev76 texts: the restart hint, DSH's permission in the guide, CLI versions
-- Messages held for a restart are handed over in a turn of their own
-- clicompat: the stop step's result is looked at again
-- AN-238: the hello names the processes without the mode set, taken before the agent is registered (张衡's review)
-- AN-238: the fake DSH of TestLocalACPStart says the mode set, as the plugin does
-- clicompat: DSH's refused subagent, its own step (dshsubfail-dsh)
-- AN-238: a subagent whose sandbox can't be set isn't created; a mode a taken-over process doesn't run is waited for (鲁班's review)
-- A subagent launched as the reader of the one before stops is shown (AN-245)
-- clicompat: AN-238's steps, each CLI's own
-- AN-238: real-CLI tests of a permission mode changed
-- AN-238: a DSH session runs with the permission mode set, resumed too
-- A permission mode set before the upgrade waits for its restart too (AN-244)
-- acp: a turn of the CLI's own taken over is watched for quiet when the log can't be read (AN-242)
-- clicompat: a skipped step says why (go test -v has it before the SKIP line)
-- clicompat: a step whose test was skipped says so, a failure always says why; --auto runs the cross-CLI steps alone
-- clicompat: a setting then a message, asked after skip-all is left, and Codex's writable directories, each CLI's own step
-- Tests with the real CLIs, a setting then a message: the stub answers the latest message, not one of the history
-- ACP: a turn of the CLI's own taken over isn't over at the first look
-- Codex: the sandbox's writable directories are those in effect, given with the thread (AN-239, 鲁班's review)
-- Codex on Windows: config.toml's directories right without the Python one too; TMPDIR (AN-239, 墨子's review)
-- Codex on Windows: commands run in the sandbox whatever the case of AgentNexus's folder (AN-239)
-- AN-229: the DSH skip names AN-238
-- AN-229: held messages after 鲁班's second review
-- Windows chain test: the busy case reads the log once every run has gone (AN-234, 鲁班's review)
-- Windows waiter: a comment says what happens to a handle turned down now (AN-234, 鲁班's review)
-- Windows chain test: busy runs, run by hand (no job around them), end with the last one, with its code, none left (AN-234, 张衡's review)
-- Tests: TestKimiTaskNeverStarted has its log from the start (AN-231)
-- AN-229: held messages after 张衡's review
-- AN-229: held messages after 鲁班's review
-- Windows waiter: an intermediate ends with its successor; an asker that gave up leaves nothing reading the answers (AN-234, 张衡's review)
-- AN-229: the real-CLI tightening test covers Antigravity leaving skip-all
-- Windows takeover: a state not taken keeps the CLI's job till the CLI ends; the waiter waits only for what it takes; the chain test covers handles of a run that is gone (AN-234, 鲁班's review)
-- AN-229: a held message leaves the session's status as it is
-- Workspace root: cleaned only when it has a volume (C:/…); an MSYS2 or Cygwin git's /c/… stays as git -C takes it (AN-237, 张衡's review)
-- e2e vault test: the creds file's path quoted in the sh command (a Windows path's \ stayed out) (AN-231)
-- Windows: the relay's kept requests are ordered by a counter, not the clock; the git panel's root in the machine's own spelling (AN-237)
-- Tests on Windows: only the checks of links are left out, only a file in use is let go, and the vault test runs with Git's sh (AN-231)
-- Windows takeover: a run that hands its successor to the waiter exits only once its state is written (AN-234)
-- e2e on Windows: list_machines' path as JSON has it; the vault test needs a sh (AN-231)
-- AN-229: Antigravity leaving skip-all restarts, its messages held
-- AN-229: hold a message until the restart that applies a changed setting
-- Windows waiter: this program under another name counts too; a handle that can't be made isn't tried for 30 s (AN-234)
-- Tests: on Windows, no symlink privilege, no mode bits and open files are not failures (AN-231)
-- Translation: nothing of it runs on after its answer ended (AN-236)
-- clicompat: the tests' temporary files in memory by default: 6 to 8 minutes instead of 24
-- Windows test: a chain of takeovers under a supervisor like the service (AN-234)
-- Windows: one waiter instead of a nexus-agent per takeover (AN-234)
+- v0.7.0-dev77
+- Test: wait for every flag the agent is to be told of, not a second (CI 693)
+- app.js: the trust notice's text is confirmed
+- Received git directories: ".." only at the start of a gitdir path
+- Received git directories: a commondir only as git writes it
+- Received git directories: commondir and gitdir read as git reads them
+- Received git directories: plain folders stay; .git looked at by its path
+- Received git directories: a cherry-pick under way kept aside too; folded names
+- Git settings: the reviews' cases, and tests on every system
+- Changes page: say that submodules are looked at by their commit; guide
+- Ask to take a session only from someone trusted, before it is taken
+- A directory from another user keeps only basic git settings
+- Changes page: git runs with the repository's own program settings off
+- Test where files are unpacked with a junction on the way (AN-257)
+- Check where a session's files are unpacked, the new folders too (AN-257)
+- USER-GUIDE: dev77's deletion guard, deleting and restoring with a gone directory
+- Look at a folder's way from the top down, more errors of a cut-off share (AN-252)
+- Delete nothing when a folder can't be identified, know ~/ (AN-252)
+- A drive that is away doesn't stop every folder's deletion (AN-252)
+- Delete nothing when a folder that must stay can't be looked at (AN-252)
+- Keep the folders that must stay when a junction leads to them (AN-251)
+- ResolveGone: say what else uses it now
+- Refuse a gone directory below a junction (AN-247)
+- Take over a CLI whose working directory was deleted under it (AN-249)
+- Archive an old CLI's record when the working directory is gone (AN-248)
+- No record of a gone directory: say it can be deleted from the page only (AN-247)
+- Test deleting a gone directory's record of which only the folder is left (AN-247)
+- Delete a session's local record when its working directory is gone (AN-247)
+- Mark a session started for a message before its process is started
+- A session started for a message takes no other before its turn began
+- dev77 merge: a DSH process without the mode set keeps saying so across a takeover called off and the next one (AN-238 with AN-241/AN-242)
+- AN-238: every session the hello names is held; only the flags told before the agent is registered are capped (鲁班's review)
+- AN-238: a new process's start clears permissionUnset at once, not its first session.info (鲁班's review)
+- OpenCode's subagent launched again never shows in its earlier run's card (AN-245)
+- AN-243 review: once renamed, only a new agent.log is opened again — the file in use (agent.log.1) is neither removed nor renamed; the rename replaces the old .1 itself (毕昇's review)
+- agent: agent.log (Windows) is opened letting it be renamed, and a move that fails is tried again a minute later, not at every line (AN-243)
+- AN-241 review: the earlier journal unreadable, none of this release's is made yet; a turn's beginning and Kimi's tail's end are not frozen half said (鲁班's review)
+- AN-241 review: the move aside failing by rename or write is tested; comments on what a failed rewrite and a retired Stop do
+- acp: Adopt sets Kimi's compaction tail timer under s.mu, and watches the turn taken over by its number (AN-242, 鲁班's review)
+- AN-241 review: no freeze while a turn's end is being said; undelivered events kept when the move aside fails
+- agent: the outbox journal is outbox2.jsonl; the earlier one's pending events are taken over once (AN-241)
+- agent: what a session frozen for a takeover says waits; once handed over, nothing more is said or journaled, nor any CLI stopped (AN-241)
+- acp: a takeover hands over ZCode's message id, the CLI's own turn's id, whether ZCode says its turns, and Kimi's compaction tail (AN-242)
