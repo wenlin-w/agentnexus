@@ -1,63 +1,17 @@
-# v0.7.0-dev94
+# v0.7.0-dev95
 
 这是开发版（development build），这里只有发布用的文件；源码随候选版和稳定版公开。
 
 A development build: this branch holds only what is published; the source comes with the release candidates and releases.
 
-- v0.7.0-dev94
-- OpenCode 2: a background task looked at between the CLI's writes keeps its card, and its end as it was
-- Tests: OpenCode 2's left job is old from the start, and an end is written in the CLI's order
-- Known files: what go build in a command leaves on macOS
-- Tests: the two hand-over checks ask testhome.Own before they write
-- Test: two more of what a skill takes from what is typed
-- OpenCode 2.x: a session with a search index can be given to another user
-- Given to another user: what is typed after a skill's name may be the mark, too
-- OpenCode 1.x, given to another user: the table 2.x keeps its answers in is cleared, too
-- Given to another user: skills with what is typed in them, and odd schemas
-- A comment: OpenCode 2.x's own triggers
-- User guide: what goes along with a session given to another user
-- Given to another user: how many lines of Kimi's log stay is logged
-- Given to another user: what a reviewing model was told stays, too
-- Given to another user: what the reviews found
-- clicompat: the new part is in one of ZCode's groups
-- Received: some more skills are disabled at first, or stay with the sender
-- Given to another user: a Kimi or ZCode session asks anew
-- OpenCode, given away: other programs' files, narrower
-- Given away: a system's directory in the HOME is one on that system only
-- OpenCode, given away: other programs' own files don't count as somebody's work
-- Given away: of OpenCode's and ZCode's settings, instructions and skills go
-- OpenCode, ZCode, given away: what somebody made in the session's HOME stays
-- User guide: what of an OpenCode session goes to somebody else
-- ZCode: commands go along; copies of its settings are known
-- ZCode: a plugin somebody put beside its own stays
-- Test: Kimi gone at the model switch says nothing after its error
-- Kimi: what plugins keep in plugins/plugin-kv stays, as plugin-data
-- Kimi gone while it is put on the session's model hasn't started
-- ZCode: another user gets the conversation and known settings only
-- Kimi: a resumed conversation goes on with the session's model
-- Kimi: a turn's end without the records says of each call what it says with them (AN-368)
-- ZCode, Kimi: what is over as its turn ends has its result then (AN-368)
-- DSH's cordis.patch.yml is untouched only as DSH writes it, word for word
-- A DSH profile nobody changed: told by the removal alone
-- Handed over: of DSH's home another user gets what is known, the rest stays
-- Kimi, handed over: what a conversation's directory has under a cache's name is unknown, not known and removed
-- Given away: the user's OpenCode configuration stays on the machine
-- Handed over: of Kimi's home another user gets what is known, the rest stays
-- OpenCode's configuration files go to no other user
-- ZCode: note what may not be done while a kept card ends (AN-368)
-- A session for another user: errors tell the server why, not which file
-- clicompat: the hand-over test doesn't depend on whether OpenCode's terminal process left its file (AN-343)
-- ZCode, Kimi: a card left to the records keeps out of a later call's of the same id (AN-368)
-- A session given away: what can't be removed doesn't keep the rest of it on the machine
-- What stays of a session given away is kept beside its state directory, which goes
-- clicompat: directories reached through a link are moved as the product moves them, by where they lead (AN-343)
-- Handed over: of OpenCode's directory another user gets what is known, the rest stays
-- ZCode: a subagent's command that runs on past a stop keeps its card open until it has a result (AN-368)
-- Moved, copied, handed over: a directory with many spellings no longer fails on a table of many columns
-- clicompat: OpenCode handed over on Windows too; the other user works in their directory and gets none of this machine's addresses (AN-343)
-- clicompat: a directory's name with & is looked for as JavaScript writes it, too (AN-343)
-- Kimi: a launch whose end is told as the user stops has that one result (AN-367)
-- OpenCode 2: this machine's key and the addresses of its services stay here; directories with & < > are renamed on Windows
-- Kimi: what goes on in the background keeps its card open until it has a result (AN-367)
-- OpenCode 2 on Windows: a copied conversation names its new directory; what reaches its terminal process stays here
-- clicompat: OpenCode's permission table and its takeover give PowerShell commands on Windows (AN-343)
+- v0.7.0-dev95
+- Antigravity CLI 1.6.7 (tested), with the compatibility test fix it needed (a9dfc7b8)
+- Compatibility test: Antigravity 1.6.7's words on a finished compaction aren't taken for a request to compact
+- Claude Code sessions given to another user: the dialog and the guide say the directory's memory goes too
+- UI test: the login test counts what the page asks, and waits for no idle network
+- OpenCode 2: a subagent run again before its end was seen: the first run ends as it did, the second has its own card
+- OpenCode 2: a subagent run again is the second call's from the start
+- ZCode: a subagent asked to run in the background is known as a task (AN-370)
+- ZCode: a parked subagent isn't over: what it says after its wait is shown (AN-370)
+- ZCode: a subagent that works on is shown so in its launch's card (AN-370)
+- Antigravity: a command the user stopped stays one card (AN-369)
