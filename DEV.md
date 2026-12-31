@@ -1,53 +1,63 @@
-# v0.7.0-dev93
+# v0.7.0-dev94
 
 这是开发版（development build），这里只有发布用的文件；源码随候选版和稳定版公开。
 
 A development build: this branch holds only what is published; the source comes with the release candidates and releases.
 
-- v0.7.0-dev93
-- Sessions run Kimi 2.12.0
-- Kimi: a call id used again after a compaction has its own card (AN-366)
-- Kimi 2.12.0: a background launch whose end is said later is not shown again (AN-366)
-- Kimi: a subagent's command asked about has one card (AN-366)
-- Kimi 2.12.0: a subagent's call is known by its new id, its result from the records (AN-365)
-- clicompat: OpenCode's permission table asks testhome.Own before it writes (AN-343)
-- Compatibility checks: Kimi 2.12.0's reminders are no compaction, and it starts anew after a deletion (AN-365)
-- Tests: what a taken-over Codex session says of its sleep, through Adopt (AN-363)
-- Sessions run ZCode with zcode-acp 0.120.6
-- Codex's sleep: one said before a release without it ran is taken back at the takeover (AN-363)
-- clicompat: OpenCode 2 taken over while its subagent works, and during its turn on the report (AN-343)
-- Markdown tab: its scripts and styles are sent compressed (AN-364)
-- Tests: a directory that doesn't answer is put back only once no start or restart runs (race on main)
-- Formulas: a limit on all formulas of a reply or file together; shell and code texts and addresses are no formulas (AN-364)
-- Formulas: what KaTeX keeps from \tag and \color cannot be used as a macro; long runs of \[ render faster (AN-364)
-- Formulas and Mermaid diagrams in replies and Markdown files (AN-364)
-- OpenCode 2: a message that meets a stop that fails is said not to be sent
-- OpenCode: a major release not made for isn't started with 1.x's rules
-- Codex's sleep: its end is always the last word (AN-363)
-- A sleeping Codex session says so, and until when (AN-363)
-- clicompat: OpenCode 2 commands stopped around the moment they are answered
-- OpenCode 2: a stop that comes just as a command is answered, and one that fails
-- OpenCode 2.7: what a compaction keeps; the end-to-end tests fitted to 2.x
-- OpenCode 2: what it does outside a prompt is waited for, and can be stopped
-- Hand-over: the sender's own goes also with files left beside its database
-- OpenCode 2: a compaction after a /compact's turn isn't taken for that one
-- OpenCode 2: /compact is told as it went
-- OpenCode: back on 1.x, the notice also after a start that failed
-- OpenCode 2: a task of a process that ended isn't one that runs
-- OpenCode: back on 1.x, a conversation begun in 2.x goes on as a new one
-- OpenCode 2: what the review of its record and tasks found
-- OpenCode: any 0.0.0 says nothing of its release; end-to-end tests know 2.x's shell
-- The compatibility test, for OpenCode 2
-- The table of what asks: the database's place only where it is ours to say
-- OpenCode: the project's settings stay out of one of an unknown release
-- The table of what asks: 自动接受编辑 of an unknown release
-- OpenCode: one of an unknown release asks under 自动接受编辑 too
-- OpenCode 2: what the reviews of its permissions found
-- OpenCode: a snapshot's version says nothing of its release
-- OpenCode 2: the project's skills, as 1.x finds them
-- OpenCode 2: subagents and commands in the background, compactions
-- OpenCode 2: its record, and the model of a resumed conversation
-- OpenCode 2: asks as the session's permission mode says
-- OpenCode: one of an unknown release is told to ask in a way 2.x goes by
-- OpenCode 2: its npm package; clicompat stays in one major release
-- OpenCode: one of another major release that the user named isn't started
+- v0.7.0-dev94
+- OpenCode 2: a background task looked at between the CLI's writes keeps its card, and its end as it was
+- Tests: OpenCode 2's left job is old from the start, and an end is written in the CLI's order
+- Known files: what go build in a command leaves on macOS
+- Tests: the two hand-over checks ask testhome.Own before they write
+- Test: two more of what a skill takes from what is typed
+- OpenCode 2.x: a session with a search index can be given to another user
+- Given to another user: what is typed after a skill's name may be the mark, too
+- OpenCode 1.x, given to another user: the table 2.x keeps its answers in is cleared, too
+- Given to another user: skills with what is typed in them, and odd schemas
+- A comment: OpenCode 2.x's own triggers
+- User guide: what goes along with a session given to another user
+- Given to another user: how many lines of Kimi's log stay is logged
+- Given to another user: what a reviewing model was told stays, too
+- Given to another user: what the reviews found
+- clicompat: the new part is in one of ZCode's groups
+- Received: some more skills are disabled at first, or stay with the sender
+- Given to another user: a Kimi or ZCode session asks anew
+- OpenCode, given away: other programs' files, narrower
+- Given away: a system's directory in the HOME is one on that system only
+- OpenCode, given away: other programs' own files don't count as somebody's work
+- Given away: of OpenCode's and ZCode's settings, instructions and skills go
+- OpenCode, ZCode, given away: what somebody made in the session's HOME stays
+- User guide: what of an OpenCode session goes to somebody else
+- ZCode: commands go along; copies of its settings are known
+- ZCode: a plugin somebody put beside its own stays
+- Test: Kimi gone at the model switch says nothing after its error
+- Kimi: what plugins keep in plugins/plugin-kv stays, as plugin-data
+- Kimi gone while it is put on the session's model hasn't started
+- ZCode: another user gets the conversation and known settings only
+- Kimi: a resumed conversation goes on with the session's model
+- Kimi: a turn's end without the records says of each call what it says with them (AN-368)
+- ZCode, Kimi: what is over as its turn ends has its result then (AN-368)
+- DSH's cordis.patch.yml is untouched only as DSH writes it, word for word
+- A DSH profile nobody changed: told by the removal alone
+- Handed over: of DSH's home another user gets what is known, the rest stays
+- Kimi, handed over: what a conversation's directory has under a cache's name is unknown, not known and removed
+- Given away: the user's OpenCode configuration stays on the machine
+- Handed over: of Kimi's home another user gets what is known, the rest stays
+- OpenCode's configuration files go to no other user
+- ZCode: note what may not be done while a kept card ends (AN-368)
+- A session for another user: errors tell the server why, not which file
+- clicompat: the hand-over test doesn't depend on whether OpenCode's terminal process left its file (AN-343)
+- ZCode, Kimi: a card left to the records keeps out of a later call's of the same id (AN-368)
+- A session given away: what can't be removed doesn't keep the rest of it on the machine
+- What stays of a session given away is kept beside its state directory, which goes
+- clicompat: directories reached through a link are moved as the product moves them, by where they lead (AN-343)
+- Handed over: of OpenCode's directory another user gets what is known, the rest stays
+- ZCode: a subagent's command that runs on past a stop keeps its card open until it has a result (AN-368)
+- Moved, copied, handed over: a directory with many spellings no longer fails on a table of many columns
+- clicompat: OpenCode handed over on Windows too; the other user works in their directory and gets none of this machine's addresses (AN-343)
+- clicompat: a directory's name with & is looked for as JavaScript writes it, too (AN-343)
+- Kimi: a launch whose end is told as the user stops has that one result (AN-367)
+- OpenCode 2: this machine's key and the addresses of its services stay here; directories with & < > are renamed on Windows
+- Kimi: what goes on in the background keeps its card open until it has a result (AN-367)
+- OpenCode 2 on Windows: a copied conversation names its new directory; what reaches its terminal process stays here
+- clicompat: OpenCode's permission table and its takeover give PowerShell commands on Windows (AN-343)
