@@ -1,28 +1,53 @@
-# v0.7.0-dev91
+# v0.7.0-dev93
 
 这是开发版（development build），这里只有发布用的文件；源码随候选版和稳定版公开。
 
 A development build: this branch holds only what is published; the source comes with the release candidates and releases.
 
-- v0.7.0-dev91
-- Sessions run Antigravity CLI 1.6.6 and ZCode 4.2.4 (zcode-acp 0.120.5)
-- Docs: no CLI path of one's own in README and RELAY either (AN-362)
-- Docs and a comment: the machine's own CLI is gone (AN-362)
-- USER-GUIDE: no CLI path of one's own any more (AN-362)
-- Sessions run the tested CLIs only: no paths in agent.json (AN-362)
-- install.ps1: what is said when Windows doesn't let nexus-agent run (AN-361)
-- UI test: the login test waits for the page before it to be done asking (AN-354)
-- Page: at opening, a list the first drawing hadn't is drawn; so are the cards after logging in again (AN-360)
-- Page: the cards aren't drawn again at opening when nothing changed (AN-360)
-- UI test: the service worker installs and updates from the compressed file (AN-360)
-- Page: the version history is fetched at opening only for a version not seen yet (AN-360)
-- Log: an answer that is slow to draw is drawn less often while it streams (AN-360)
-- Server: the page's own files are sent compressed, whatever is in front (AN-360)
-- AN-361: the other reputation codes count as blocked by policy, too
-- AN-361: install.ps1 explains a program blocked by policy
-- nofile: list the open files by name only (AN-358)
-- A left request: MCP parameters, the vault's first secret, a first account
-- Windows: a takeover can be tried again after its new process didn't start
-- macOS: processes started don't get the resolver's socket (AN-358)
-- A left request: clear_session, an archive deleted, the default account too
-- What was begun for a request is finished though it is left
+- v0.7.0-dev93
+- Sessions run Kimi 2.12.0
+- Kimi: a call id used again after a compaction has its own card (AN-366)
+- Kimi 2.12.0: a background launch whose end is said later is not shown again (AN-366)
+- Kimi: a subagent's command asked about has one card (AN-366)
+- Kimi 2.12.0: a subagent's call is known by its new id, its result from the records (AN-365)
+- clicompat: OpenCode's permission table asks testhome.Own before it writes (AN-343)
+- Compatibility checks: Kimi 2.12.0's reminders are no compaction, and it starts anew after a deletion (AN-365)
+- Tests: what a taken-over Codex session says of its sleep, through Adopt (AN-363)
+- Sessions run ZCode with zcode-acp 0.120.6
+- Codex's sleep: one said before a release without it ran is taken back at the takeover (AN-363)
+- clicompat: OpenCode 2 taken over while its subagent works, and during its turn on the report (AN-343)
+- Markdown tab: its scripts and styles are sent compressed (AN-364)
+- Tests: a directory that doesn't answer is put back only once no start or restart runs (race on main)
+- Formulas: a limit on all formulas of a reply or file together; shell and code texts and addresses are no formulas (AN-364)
+- Formulas: what KaTeX keeps from \tag and \color cannot be used as a macro; long runs of \[ render faster (AN-364)
+- Formulas and Mermaid diagrams in replies and Markdown files (AN-364)
+- OpenCode 2: a message that meets a stop that fails is said not to be sent
+- OpenCode: a major release not made for isn't started with 1.x's rules
+- Codex's sleep: its end is always the last word (AN-363)
+- A sleeping Codex session says so, and until when (AN-363)
+- clicompat: OpenCode 2 commands stopped around the moment they are answered
+- OpenCode 2: a stop that comes just as a command is answered, and one that fails
+- OpenCode 2.7: what a compaction keeps; the end-to-end tests fitted to 2.x
+- OpenCode 2: what it does outside a prompt is waited for, and can be stopped
+- Hand-over: the sender's own goes also with files left beside its database
+- OpenCode 2: a compaction after a /compact's turn isn't taken for that one
+- OpenCode 2: /compact is told as it went
+- OpenCode: back on 1.x, the notice also after a start that failed
+- OpenCode 2: a task of a process that ended isn't one that runs
+- OpenCode: back on 1.x, a conversation begun in 2.x goes on as a new one
+- OpenCode 2: what the review of its record and tasks found
+- OpenCode: any 0.0.0 says nothing of its release; end-to-end tests know 2.x's shell
+- The compatibility test, for OpenCode 2
+- The table of what asks: the database's place only where it is ours to say
+- OpenCode: the project's settings stay out of one of an unknown release
+- The table of what asks: 自动接受编辑 of an unknown release
+- OpenCode: one of an unknown release asks under 自动接受编辑 too
+- OpenCode 2: what the reviews of its permissions found
+- OpenCode: a snapshot's version says nothing of its release
+- OpenCode 2: the project's skills, as 1.x finds them
+- OpenCode 2: subagents and commands in the background, compactions
+- OpenCode 2: its record, and the model of a resumed conversation
+- OpenCode 2: asks as the session's permission mode says
+- OpenCode: one of an unknown release is told to ask in a way 2.x goes by
+- OpenCode 2: its npm package; clicompat stays in one major release
+- OpenCode: one of another major release that the user named isn't started
